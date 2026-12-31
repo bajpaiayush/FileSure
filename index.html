@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FileSure — Company Filing Story</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-subtle: #f4f5f7;
+      --border: #e4e7ec;
+      --border-strong: #d0d5dd;
+      --text: #101828;
+      --text-muted: #475467;
+      --text-light: #596475;
+      --primary: #101828;
+      --revenue: #1d2939;
+      --profit: #0f6b58;
+      --profit-soft: #f0f9f6;
+      --loss: #b42318;
+      --loss-soft: #fef3f2;
+      --warn: #b54708;
+      --warn-soft: #fffaeb;
+      --warn-border: #fedf89;
+      --info: #344054;
+      --info-soft: #f2f4f7;
+      --info-border: #d0d5dd;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --danger-border: #fecdca;
+      --radius: 6px;
+      --radius-sm: 4px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 36px 96px;
+      }
+    }
+
+    /* Top Brand Bar — flat hairline dossier header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      background: var(--text);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-weight: 500;
+      color: var(--text-light);
+      font-size: 12px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-strong);
+      letter-spacing: 0.01em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--text);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    /* Masthead / Hero — editorial, no puffy card shadow */
+    .hero {
+      margin-bottom: 40px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .company-name {
+      margin: 0 0 6px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text);
+    }
+
+    @media (min-width: 768px) {
+      .company-name {
+        font-size: 34px;
+      }
+    }
+
+    .company-meta {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+      font-family: var(--mono);
+    }
+
+    .hero-story {
+      margin: 0 0 28px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.65;
+    }
+
+    .hero-story strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Status Badges — quiet hairline chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--profit-soft); color: var(--profit); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+    .badge-info { background: var(--info-soft); color: var(--info); border: 1px solid var(--info-border); }
+    .badge-neutral { background: transparent; color: var(--text-light); border: 1px solid var(--border); }
+
+    /* KPI Ledger Strip — flat horizontal rule layout */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (min-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kpi:nth-child(2n) {
+      border-right: none;
+    }
+
+    @media (min-width: 768px) {
+      .kpi {
+        border-bottom: none;
+        padding: 20px 24px;
+      }
+      .kpi:nth-child(2n) {
+        border-right: 1px solid var(--border);
+      }
+      .kpi:last-child {
+        border-right: none;
+      }
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-value {
+        font-size: 25px;
+      }
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Section Block — crisp top rule, generous spacing */
+    .section {
+      padding-top: 32px;
+      margin-bottom: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+
+    /* Chart Controls & Legend */
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .legend-swatch.dashed {
+      background: transparent;
+      border: 1.5px dashed var(--warn);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .toggle-label input {
+      accent-color: var(--text);
+      cursor: pointer;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px 10px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 639px) {
+      .container {
+        padding: 0 16px 64px;
+      }
+      .topbar {
+        padding: 14px 0;
+        margin-bottom: 24px;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .btn,
+      .filter-pill,
+      .toggle-label {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .company-name {
+        font-size: 24px;
+      }
+      .company-meta {
+        font-size: 12px;
+      }
+      .hero-story {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      .kpi {
+        padding: 14px 14px;
+      }
+      .kpi-value {
+        font-size: 19px;
+      }
+      .chart-wrap {
+        padding: 12px 6px 8px;
+        overflow-x: hidden;
+      }
+      .timeline {
+        padding: 0 14px;
+      }
+      .issue-card {
+        padding: 14px 14px;
+      }
+      .issue-filters {
+        width: 100%;
+        gap: 6px;
+      }
+      .filter-pill {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    .tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      background: #101828;
+      color: #f9fafb;
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 10px 25px rgba(16, 24, 40, 0.22);
+      max-width: 260px;
+      opacity: 0;
+      transition: opacity 0.1s;
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .tooltip-note {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fedf89;
+      font-size: 11px;
+    }
+
+    .chart-callout {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      border-left: 3px solid var(--warn);
+      color: #7a2e0e;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    /* Timeline — flat filing ledger */
+    .timeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0 20px;
+    }
+
+    .year-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .year-row:first-child {
+      border-top: none;
+    }
+
+    @media (min-width: 720px) {
+      .year-row {
+        grid-template-columns: 148px 1fr;
+        gap: 28px;
+      }
+    }
+
+    .year-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .year-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      font-family: var(--mono);
+    }
+
+    .year-metrics {
+      font-size: 12px;
+      color: var(--text-light);
+      line-height: 1.45;
+    }
+
+    .year-events {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .event-card {
+      padding: 10px 0 10px 12px;
+      border-left: 2px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .event-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .event-card.has-issue {
+      border-left-color: var(--warn);
+    }
+
+    .event-card.has-anomaly {
+      border-left-color: var(--danger);
+    }
+
+    .event-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .event-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-date {
+      font-size: 12px;
+      color: var(--text-light);
+      font-family: var(--mono);
+      white-space: nowrap;
+    }
+
+    .event-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Issues List — flat audit log */
+    .issue-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    .issues-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .issue-card {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .issue-card:first-child {
+      border-top: none;
+    }
+
+    .issue-card.sev-high {
+      box-shadow: inset 3px 0 0 var(--danger);
+    }
+
+    .issue-card.sev-medium {
+      box-shadow: inset 3px 0 0 var(--warn);
+    }
+
+    .issue-card.sev-low {
+      box-shadow: inset 3px 0 0 var(--border-strong);
+    }
+
+    .issue-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .issue-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .issue-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .issue-action {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    .issue-action strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .issue-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* Empty / Error Fallback */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-light);
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">FS</span>
+        <span>FileSure</span>
+        <span class="brand-sub">Filing Intelligence</span>
+      </div>
+      <div class="topbar-actions">
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden>
+        <button class="btn" id="loadFileBtn" type="button">Load another JSON</button>
+        <button class="btn btn-ghost" id="resetSampleBtn" type="button" hidden>Reset to sample</button>
+      </div>
+    </header>
+
+    <main id="app" aria-live="polite"></main>
+
+    <footer class="footer" id="footer"></footer>
+  </div>
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <script id="embedded-data" type="application/json">
+{
+ "note": "This company and every figure are made up.",
+ "company": "Tarangini Packaging Private Limited",
+ "filings": [
+  {
+   "id": "S1001",
+   "form": "Incorporation",
+   "filed": "2016-07-11",
+   "financial_year": null,
+   "directors": [
+    "Meera Joshi",
+    "Arvind Rao"
+   ],
+   "capital_inr": 100000
+  },
+  {
+   "id": "S1014",
+   "form": "Accounts",
+   "filed": "2017-10-28",
+   "financial_year": "2016-17",
+   "unit": "rupees",
+   "revenue": 1840000,
+   "profit": -310000
+  },
+  {
+   "id": "S1015",
+   "form": "Annual return",
+   "filed": "2017-11-26",
+   "financial_year": "2016-17",
+   "shareholders": 2
+  },
+  {
+   "id": "S1042",
+   "form": "Accounts",
+   "filed": "2018-10-30",
+   "financial_year": "2017-18",
+   "unit": "lakhs",
+   "revenue": 96.4,
+   "profit": 4.1
+  },
+  {
+   "id": "S1043",
+   "form": "Annual return",
+   "filed": "2018-11-29",
+   "financial_year": "2017-18",
+   "shareholders": 2
+  },
+  {
+   "id": "S1077",
+   "form": "Share allotment",
+   "filed": "2019-02-15",
+   "financial_year": null,
+   "shares": 15000,
+   "raised_inr": 4500000
+  },
+  {
+   "id": "S1081",
+   "form": "Accounts",
+   "filed": "29/10/2019",
+   "financial_year": "2018-19",
+   "unit": "lakhs",
+   "revenue": 214.7,
+   "profit": 18.2
+  },
+  {
+   "id": "S1081",
+   "form": "Accounts",
+   "filed": "2019-10-29",
+   "financial_year": "2018-19",
+   "unit": "lakhs",
+   "revenue": 214.7,
+   "profit": 18.2
+  },
+  {
+   "id": "S1102",
+   "form": "Loan registered",
+   "filed": "2020-01-20",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 12000000
+  },
+  {
+   "id": "S1129",
+   "form": "Accounts",
+   "filed": "2021-01-12",
+   "financial_year": "2019-20",
+   "unit": "lakhs",
+   "revenue": 198.3,
+   "profit": -22.6
+  },
+  {
+   "id": "S1130",
+   "form": "Director left",
+   "filed": "2020-12-02",
+   "financial_year": null,
+   "name": "Arvind Rao"
+  },
+  {
+   "id": "S1131",
+   "form": "Director joined",
+   "filed": "2020-12-02",
+   "financial_year": null,
+   "name": "Farah Khan"
+  },
+  {
+   "id": "S1166",
+   "form": "Accounts",
+   "filed": "2022-10-27",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 402.9,
+   "profit": 31.5
+  },
+  {
+   "id": "S1171",
+   "form": "Accounts",
+   "filed": "2022-12-15",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 412.9,
+   "profit": 29.8,
+   "note": "Revised"
+  },
+  {
+   "id": "S1190",
+   "form": "Loan repaid",
+   "filed": "2019-06-30",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 12000000
+  },
+  {
+   "id": "S1204",
+   "form": "Accounts",
+   "filed": "2023-10-29",
+   "financial_year": "2022-23",
+   "unit": "crores",
+   "revenue": 6.38,
+   "profit": 0.54
+  },
+  {
+   "id": "S1205",
+   "form": "Annual return",
+   "filed": "2023-11-28",
+   "financial_year": "2022-23",
+   "shareholders": 5
+  },
+  {
+   "id": "S1239",
+   "form": "Accounts",
+   "filed": "2024-10-30",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": 8.91,
+   "profit": 0.77
+  },
+  {
+   "id": "S1266",
+   "form": "Accounts",
+   "filed": "2025-10-30",
+   "financial_year": "2024-25",
+   "unit": "lakhs",
+   "revenue": 1124.6,
+   "profit": 102.3
+  }
+ ]
+}
+  </script>
+
+  <script>
+    /* =========================================================================
+       LAYER 1: DATA-PROCESSING LAYER
+       General, ID-agnostic cleaning, normalization, validation, and issue log.
+       Never modifies data silently — every transformation or anomaly is logged.
+       ========================================================================= */
+
+    function parseFlexibleDate(value) {
+      if (typeof value !== "string" || !value.trim()) {
+        return { iso: null, original: value, format: "missing", valid: false };
+      }
+      const raw = value.trim();
+
+      // Standard ISO: YYYY-MM-DD
+      const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (isoMatch) {
+        const y = Number(isoMatch[1]);
+        const m = Number(isoMatch[2]);
+        const d = Number(isoMatch[3]);
+        if (isValidCalendarDate(y, m, d)) {
+          return { iso: raw, original: raw, format: "iso", valid: true };
+        }
+      }
+
+      // Common non-ISO: DD/MM/YYYY or DD-MM-YYYY
+      const dmyMatch = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmyMatch) {
+        const d = Number(dmyMatch[1]);
+        const m = Number(dmyMatch[2]);
+        const y = Number(dmyMatch[3]);
+        if (isValidCalendarDate(y, m, d)) {
+          const iso = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          return { iso, original: raw, format: "dmy", valid: true };
+        }
+      }
+
+      // Fallback native Date parse
+      const parsed = new Date(raw);
+      if (!Number.isNaN(parsed.getTime())) {
+        const iso = `${parsed.getUTCFullYear()}-${String(parsed.getUTCMonth() + 1).padStart(2, "0")}-${String(parsed.getUTCDate()).padStart(2, "0")}`;
+        return { iso, original: raw, format: "other", valid: true };
+      }
+
+      return { iso: null, original: raw, format: "invalid", valid: false };
+    }
+
+    function isValidCalendarDate(y, m, d) {
+      if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+    }
+
+    function deriveFinancialYearFromDate(isoDate) {
+      if (!isoDate) return "Unknown";
+      const [yStr, mStr] = isoDate.split("-");
+      const y = Number(yStr);
+      const m = Number(mStr);
+      // Indian Financial Year: April 1 to March 31
+      const startYear = m >= 4 ? y : y - 1;
+      return `${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
+    }
+
+    function fyStartYear(fy) {
+      if (typeof fy !== "string") return -1;
+      const m = fy.match(/^(\d{4})-/);
+      return m ? Number(m[1]) : -1;
+    }
+
+    function toLakhs(value, unit) {
+      if (typeof value !== "number" || !Number.isFinite(value)) return null;
+      const u = typeof unit === "string" ? unit.trim().toLowerCase() : "lakhs";
+      if (u === "rupees" || u === "inr" || u === "rs") {
+        return { value: value / 100000, unit: "rupees", converted: true };
+      }
+      if (u === "crores" || u === "crore" || u === "cr") {
+        return { value: value * 100, unit: "crores", converted: true };
+      }
+      if (u === "lakhs" || u === "lakh" || u === "l") {
+        return { value: value, unit: "lakhs", converted: false };
+      }
+      return { value: null, unit: u || "unknown", converted: false, unknownUnit: true };
+    }
+
+    function formatDateShort(iso) {
+      if (!iso) return "Date missing";
+      const dt = new Date(`${iso}T00:00:00Z`);
+      if (Number.isNaN(dt.getTime())) return iso;
+      return dt.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function formatINRFromLakhs(lakhs, { compact = true } = {}) {
+      if (typeof lakhs !== "number" || !Number.isFinite(lakhs)) return "—";
+      const sign = lakhs < 0 ? "-" : "";
+      const abs = Math.abs(lakhs);
+      if (compact && abs >= 100) {
+        return `${sign}₹${(abs / 100).toFixed(2)} Cr`;
+      }
+      return `${sign}₹${abs.toFixed(abs >= 10 ? 1 : 2)} L`;
+    }
+
+    function formatINRFromRupees(rupees) {
+      if (typeof rupees !== "number" || !Number.isFinite(rupees)) return "—";
+      return formatINRFromLakhs(rupees / 100000, { compact: true });
+    }
+
+    function cleanFilingsData(raw) {
+      const issues = [];
+      const addIssue = (issue) => {
+        issues.push({
+          severity: issue.severity || "medium",
+          category: issue.category || "Data quality",
+          title: issue.title,
+          detail: issue.detail,
+          action: issue.action,
+          ref: issue.ref || ""
+        });
+      };
+
+      if (!raw || typeof raw !== "object") {
+        return {
+          empty: true,
+          errorMessage: "No valid filing data was provided.",
+          company: "Unnamed Company",
+          note: "",
+          timeline: [],
+          financials: [],
+          issues: [{
+            severity: "high",
+            category: "Missing data",
+            title: "Input file could not be read",
+            detail: "The loaded content is empty or not a valid JSON object.",
+            action: "Displayed a calm empty state instead of crashing.",
+            ref: ""
+          }],
+          stats: { rawCount: 0, cleanCount: 0, fyCount: 0, issueCount: 1, latestFY: null }
+        };
+      }
+
+      const company = typeof raw.company === "string" && raw.company.trim()
+        ? raw.company.trim()
+        : "Unnamed Company";
+      const note = typeof raw.note === "string" ? raw.note.trim() : "";
+      const rawFilings = Array.isArray(raw.filings) ? raw.filings : [];
+
+      if (rawFilings.length === 0) {
+        return {
+          empty: true,
+          errorMessage: "This company has no filings recorded yet.",
+          company,
+          note,
+          timeline: [],
+          financials: [],
+          issues: [],
+          stats: { rawCount: 0, cleanCount: 0, fyCount: 0, issueCount: 0, latestFY: null }
+        };
+      }
+
+      // 1. Normalize dates and check required fields
+      const normalized = [];
+      rawFilings.forEach((item, index) => {
+        if (!item || typeof item !== "object") {
+          addIssue({
+            severity: "high",
+            category: "Bad record",
+            title: "Skipped malformed filing entry",
+            detail: `Entry #${index + 1} is not a valid record.`,
+            action: "Safely ignored so the rest of the history can still be shown.",
+            ref: `row ${index + 1}`
+          });
+          return;
+        }
+
+        const dateInfo = parseFlexibleDate(item.filed);
+        if (!dateInfo.valid) {
+          addIssue({
+            severity: "high",
+            category: "Bad date",
+            title: `Unreadable filing date on ${item.form || "filing"}`,
+            detail: `Found "${item.filed ?? "empty"}" which is not a valid date.`,
+            action: "Kept the filing visible with a 'Date missing' label.",
+            ref: item.id || `row ${index + 1}`
+          });
+        } else if (dateInfo.format !== "iso") {
+          addIssue({
+            severity: "low",
+            category: "Date format",
+            title: "Mixed date format standardized",
+            detail: `Filing "${item.form || "Record"}" used "${dateInfo.original}" instead of standard YYYY-MM-DD.`,
+            action: `Normalized to ${dateInfo.iso} so chronological sorting and comparisons work accurately.`,
+            ref: item.id || `row ${index + 1}`
+          });
+        }
+
+        normalized.push({
+          ...item,
+          _rawIndex: index,
+          _filedIso: dateInfo.iso,
+          _filedOriginal: dateInfo.original,
+          _dateFormat: dateInfo.format,
+          _form: typeof item.form === "string" && item.form.trim() ? item.form.trim() : "Untitled filing",
+          _fyGroup: typeof item.financial_year === "string" && item.financial_year.trim()
+            ? item.financial_year.trim()
+            : deriveFinancialYearFromDate(dateInfo.iso),
+          _flags: [],
+          _superseded: false
+        });
+      });
+
+      // 2. Check if raw source array was out of chronological order
+      let prevIso = null;
+      let outOfOrderCount = 0;
+      normalized.forEach((f) => {
+        if (f._filedIso && prevIso && f._filedIso < prevIso) {
+          outOfOrderCount++;
+        }
+        if (f._filedIso) prevIso = f._filedIso;
+      });
+      if (outOfOrderCount > 0) {
+        addIssue({
+          severity: "low",
+          category: "Ordering",
+          title: "Filings arrived out of chronological order",
+          detail: `${outOfOrderCount} filing(s) appeared earlier in date than the record preceding them in the raw file.`,
+          action: "Re-sorted the timeline strictly by normalized filing date.",
+          ref: `${outOfOrderCount} record(s)`
+        });
+      }
+
+      // 3. Deduplicate exact duplicate records (matching id + form + normalized date + FY + key numbers)
+      const seenKeys = new Map();
+      const deduped = [];
+      normalized.forEach((f) => {
+        const key = JSON.stringify([
+          f.id || "",
+          f._form.toLowerCase(),
+          f._filedIso || "",
+          f.financial_year || "",
+          f.revenue ?? "",
+          f.profit ?? "",
+          f.unit || "",
+          f.amount_inr ?? "",
+          f.raised_inr ?? "",
+          f.name || ""
+        ]);
+
+        if (seenKeys.has(key)) {
+          addIssue({
+            severity: "medium",
+            category: "Duplicate",
+            title: `Duplicate ${f._form} filing removed`,
+            detail: `Two identical entries appeared for ${f._fyGroup} on ${formatDateShort(f._filedIso)} (one differed only in date formatting).`,
+            action: "Kept a single clean copy and excluded the duplicate from totals and the timeline.",
+            ref: f.id || ""
+          });
+          return;
+        }
+        seenKeys.set(key, true);
+        deduped.push(f);
+      });
+
+      // 4. Sort chronologically by normalized date
+      deduped.sort((a, b) => {
+        if (a._filedIso && b._filedIso) return a._filedIso.localeCompare(b._filedIso);
+        if (a._filedIso) return -1;
+        if (b._filedIso) return 1;
+        return a._rawIndex - b._rawIndex;
+      });
+
+      // 5. Standardize monetary units for Accounts filings & detect revised/superseded filings
+      const accountsByFY = new Map();
+      deduped.forEach((f) => {
+        if (f._form.toLowerCase() !== "accounts") return;
+
+        const rev = toLakhs(f.revenue, f.unit);
+        const prof = toLakhs(f.profit, f.unit);
+
+        if (!rev || rev.value === null || !prof || prof.value === null) {
+          f._flags.push({ type: "warn", label: "Incomplete figures" });
+          addIssue({
+            severity: "high",
+            category: "Bad field",
+            title: `Missing or unknown financial figures (${f._fyGroup})`,
+            detail: `Could not safely read revenue/profit in unit "${f.unit || "missing"}".`,
+            action: "Displayed as unavailable rather than assuming a value.",
+            ref: f.id || ""
+          });
+          return;
+        }
+
+        f._revLakhs = rev.value;
+        f._profLakhs = prof.value;
+        f._originalUnit = rev.unit;
+
+        if (rev.converted) {
+          addIssue({
+            severity: "low",
+            category: "Unit conversion",
+            title: `Converted ${f._fyGroup} figures from ${rev.unit} to lakhs`,
+            detail: `Reported as ${f.revenue} ${rev.unit} revenue and ${f.profit} ${rev.unit} profit.`,
+            action: `Converted to ${rev.value.toFixed(2)} L revenue and ${prof.value.toFixed(2)} L profit so all years share one scale.`,
+            ref: f.id || ""
+          });
+        }
+
+        // Check late filing (standard Indian FY accounts due Oct 31 following FY end)
+        const startY = fyStartYear(f._fyGroup);
+        if (startY > 0 && f._filedIso) {
+          const dueIso = `${startY + 1}-10-31`;
+          if (f._filedIso > dueIso) {
+            const isRevised = typeof f.note === "string" && f.note.toLowerCase().includes("revised");
+            if (!isRevised) {
+              const daysLate = Math.round((new Date(`${f._filedIso}T00:00:00Z`) - new Date(`${dueIso}T00:00:00Z`)) / 86400000);
+              f._flags.push({ type: "warn", label: `Late filing (+${daysLate}d)` });
+              addIssue({
+                severity: "medium",
+                category: "Late filing",
+                title: `FY ${f._fyGroup} accounts filed ${daysLate} days late`,
+                detail: `Filed on ${formatDateShort(f._filedIso)}, past the typical 31 Oct ${startY + 1} deadline.`,
+                action: "Flagged on the timeline and kept in the financial history.",
+                ref: f.id || ""
+              });
+            }
+          }
+        }
+
+        if (!accountsByFY.has(f._fyGroup)) {
+          accountsByFY.set(f._fyGroup, []);
+        }
+        accountsByFY.get(f._fyGroup).push(f);
+      });
+
+      // Handle revised / superseded accounts filings per FY
+      const activeFinancials = [];
+      accountsByFY.forEach((list, fy) => {
+        // Sort by filing date ascending, and prefer notes mentioning "revised"
+        list.sort((a, b) => {
+          const dateCmp = (a._filedIso || "").localeCompare(b._filedIso || "");
+          if (dateCmp !== 0) return dateCmp;
+          const aRev = typeof a.note === "string" && a.note.toLowerCase().includes("revised") ? 1 : 0;
+          const bRev = typeof b.note === "string" && b.note.toLowerCase().includes("revised") ? 1 : 0;
+          return aRev - bRev;
+        });
+
+        const winner = list[list.length - 1];
+        if (list.length > 1) {
+          for (let i = 0; i < list.length - 1; i++) {
+            const old = list[i];
+            old._superseded = true;
+            old._flags.push({ type: "info", label: "Superseded" });
+            winner._flags.push({ type: "info", label: "Revised" });
+            addIssue({
+              severity: "medium",
+              category: "Revised filing",
+              title: `FY ${fy} accounts were revised`,
+              detail: `Original filing (${formatINRFromLakhs(old._revLakhs)} rev / ${formatINRFromLakhs(old._profLakhs)} profit on ${formatDateShort(old._filedIso)}) was replaced by a revised filing (${formatINRFromLakhs(winner._revLakhs)} rev / ${formatINRFromLakhs(winner._profLakhs)} profit on ${formatDateShort(winner._filedIso)}).`,
+              action: "Used the revised filing in the chart and headline numbers; kept the original dimmed for audit trail.",
+              ref: `${old.id || ""} → ${winner.id || ""}`.trim()
+            });
+          }
+        }
+        activeFinancials.push({
+          fy,
+          fyStart: fyStartYear(fy),
+          filedIso: winner._filedIso,
+          id: winner.id || "",
+          unit: winner._originalUnit || "lakhs",
+          revenueRaw: winner.revenue,
+          profitRaw: winner.profit,
+          revenueLakhs: winner._revLakhs,
+          profitLakhs: winner._profLakhs,
+          isRevised: list.length > 1,
+          isLate: winner._flags.some((fl) => fl.label.startsWith("Late")),
+          anomaly: null,
+          record: winner
+        });
+      });
+
+      activeFinancials.sort((a, b) => a.fyStart - b.fyStart);
+
+      // 6. Generic statistical anomaly detection: flag any year where revenue drops >90%
+      // and recovers sharply (>10×) the next year, without hardcoding years or filing IDs.
+      const detectRevenueAnomaly = (prev, curr, next) => {
+        if (!prev || !curr || !next) return null;
+        if (prev.revenueLakhs <= 0 || curr.revenueLakhs <= 0 || next.revenueLakhs <= 0) return null;
+        const dropRatio = curr.revenueLakhs / prev.revenueLakhs;
+        const recoveryFactor = next.revenueLakhs / curr.revenueLakhs;
+        if (dropRatio >= 0.1 || recoveryFactor <= 10) return null;
+
+        const candidateRev = curr.revenueLakhs * 100;
+        const candidateProf = curr.profitLakhs * 100;
+        const looksLikeScaleError = candidateRev >= prev.revenueLakhs * 0.5 && candidateRev <= next.revenueLakhs * 1.5;
+
+        return {
+          type: looksLikeScaleError ? "suspected_unit_mismatch" : "sharp_v_shaped_drop",
+          likelyRevLakhs: looksLikeScaleError ? candidateRev : null,
+          likelyProfLakhs: looksLikeScaleError ? candidateProf : null,
+          message: looksLikeScaleError
+            ? `Reported as ${curr.revenueRaw} ${curr.unit} (${formatINRFromLakhs(curr.revenueLakhs)}), a >90% drop between ${prev.fy} (${formatINRFromLakhs(prev.revenueLakhs)}) and ${next.fy} (${formatINRFromLakhs(next.revenueLakhs)}). Likely entered in crores (${formatINRFromLakhs(candidateRev)}) by mistake.`
+            : `Reported as ${curr.revenueRaw} ${curr.unit} (${formatINRFromLakhs(curr.revenueLakhs)}), a >90% drop from ${prev.fy} (${formatINRFromLakhs(prev.revenueLakhs)}) followed by a sharp recovery to ${next.fy} (${formatINRFromLakhs(next.revenueLakhs)}). Verify source filing.`
+        };
+      };
+
+      for (let i = 1; i < activeFinancials.length - 1; i++) {
+        const anomaly = detectRevenueAnomaly(activeFinancials[i - 1], activeFinancials[i], activeFinancials[i + 1]);
+        if (!anomaly) continue;
+        const curr = activeFinancials[i];
+        curr.anomaly = anomaly;
+        curr.record._flags.push({ type: "danger", label: anomaly.likelyRevLakhs ? "Suspected unit error" : "Revenue anomaly" });
+        addIssue({
+          severity: "high",
+          category: "Anomaly",
+          title: `FY ${curr.fy} revenue dropped >90% and recovered sharply`,
+          detail: anomaly.message,
+          action: anomaly.likelyRevLakhs
+            ? "Did NOT alter the reported number silently. Marked it clearly on the chart with an optional 'preview as crores' toggle."
+            : "Kept the reported figure as filed and flagged it on the chart for review.",
+          ref: curr.id
+        });
+      }
+
+      // 7. Logical sequence check for loans (repaid before registered for same lender)
+      const loanEvents = deduped.filter((f) => {
+        const name = f._form.toLowerCase();
+        return name.includes("loan registered") || name.includes("loan repaid");
+      });
+      const registeredByLender = new Map();
+      loanEvents.forEach((f) => {
+        const lender = (f.lender || "Unknown lender").toLowerCase();
+        const isRegistered = f._form.toLowerCase().includes("registered");
+        const isRepaid = f._form.toLowerCase().includes("repaid");
+        if (isRegistered) {
+          if (!registeredByLender.has(lender) || (f._filedIso && f._filedIso < registeredByLender.get(lender)._filedIso)) {
+            registeredByLender.set(lender, f);
+          }
+        } else if (isRepaid) {
+          const hasPriorReg = registeredByLender.has(lender) && registeredByLender.get(lender)._filedIso <= (f._filedIso || "");
+          if (!hasPriorReg) {
+            f._flags.push({ type: "danger", label: "Repaid before registered" });
+            addIssue({
+              severity: "high",
+              category: "Event sequence",
+              title: `Loan repaid before it was registered (${f.lender || "Lender"})`,
+              detail: `A repayment of ${formatINRFromRupees(f.amount_inr)} is dated ${formatDateShort(f._filedIso)}, earlier than any loan registration for the same lender.`,
+              action: "Preserved both dates as filed and flagged the sequence mismatch for CA/legal review.",
+              ref: f.id || ""
+            });
+          }
+        }
+      });
+
+      // 8. Group timeline by Financial Year
+      const fyGroups = new Map();
+      deduped.forEach((f) => {
+        const key = f._fyGroup;
+        if (!fyGroups.has(key)) {
+          fyGroups.set(key, {
+            fy: key,
+            fyStart: fyStartYear(key),
+            events: [],
+            financial: null
+          });
+        }
+        fyGroups.get(key).events.push(f);
+      });
+
+      activeFinancials.forEach((fin) => {
+        if (fyGroups.has(fin.fy)) {
+          fyGroups.get(fin.fy).financial = fin;
+        }
+      });
+
+      const timeline = Array.from(fyGroups.values()).sort((a, b) => a.fyStart - b.fyStart);
+
+      // Sort issues: high -> medium -> low
+      const sevOrder = { high: 0, medium: 1, low: 2 };
+      issues.sort((a, b) => (sevOrder[a.severity] ?? 3) - (sevOrder[b.severity] ?? 3));
+
+      const firstFinancial = activeFinancials.length > 0 ? activeFinancials[0] : null;
+      const latestFinancial = activeFinancials.length > 0 ? activeFinancials[activeFinancials.length - 1] : null;
+      const firstDate = deduped.find((f) => f._filedIso)?._filedIso || null;
+      const latestDate = [...deduped].reverse().find((f) => f._filedIso)?._filedIso || null;
+      const revenueGrowthMultiple = (firstFinancial && latestFinancial && firstFinancial !== latestFinancial && firstFinancial.revenueLakhs > 0)
+        ? (latestFinancial.revenueLakhs / firstFinancial.revenueLakhs).toFixed(1)
+        : null;
+
+      return {
+        empty: false,
+        company,
+        note,
+        timeline,
+        financials: activeFinancials,
+        issues,
+        stats: {
+          rawCount: rawFilings.length,
+          cleanCount: deduped.length,
+          duplicateCount: Math.max(0, rawFilings.length - deduped.length),
+          fyCount: timeline.length,
+          issueCount: issues.length,
+          highIssueCount: issues.filter((i) => i.severity === "high").length,
+          severityCounts: {
+            all: issues.length,
+            high: issues.filter((i) => i.severity === "high").length,
+            medium: issues.filter((i) => i.severity === "medium").length,
+            low: issues.filter((i) => i.severity === "low").length
+          },
+          firstDate,
+          latestDate,
+          firstFinancial,
+          revenueGrowthMultiple,
+          latestFinancial: latestFinancial
+            ? {
+                ...latestFinancial,
+                netMarginPct: latestFinancial.revenueLakhs
+                  ? ((latestFinancial.profitLakhs / latestFinancial.revenueLakhs) * 100).toFixed(1)
+                  : null
+              }
+            : null
+        }
+      };
+    }
+
+    /* =========================================================================
+       LAYER 2: RENDER LAYER
+       Only reads the cleaned result returned by cleanFilingsData().
+       Zero business logic or hardcoded IDs.
+       ========================================================================= */
+
+    let currentCleanData = null;
+    let previewAnomalyAsCrores = false;
+    let activeIssueFilter = "all";
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function describeEvent(ev) {
+      const form = ev._form.toLowerCase();
+      if (form === "incorporation") {
+        const dirs = Array.isArray(ev.directors) ? ev.directors.join(", ") : "not listed";
+        return `Company incorporated with ${formatINRFromRupees(ev.capital_inr)} paid-up capital. Founding directors: ${dirs}.`;
+      }
+      if (form === "accounts") {
+        if (ev._revLakhs == null || ev._profLakhs == null) return "Financial statements filed (figures unavailable).";
+        const profLabel = ev._profLakhs < 0 ? "loss" : "profit";
+        const origNote = ev._originalUnit && ev._originalUnit !== "lakhs"
+          ? ` (filed in ${ev._originalUnit})`
+          : "";
+        return `Revenue ${formatINRFromLakhs(ev._revLakhs)}, ${profLabel} ${formatINRFromLakhs(Math.abs(ev._profLakhs))}${origNote}.`;
+      }
+      if (form === "annual return") {
+        return `Annual compliance return filed. Shareholders on record: ${ev.shareholders ?? "—"}.`;
+      }
+      if (form === "share allotment") {
+        const shares = typeof ev.shares === "number" ? ev.shares.toLocaleString("en-IN") : "—";
+        return `Issued ${shares} new shares, raising ${formatINRFromRupees(ev.raised_inr)}.`;
+      }
+      if (form === "loan registered") {
+        return `Registered a ${formatINRFromRupees(ev.amount_inr)} loan from ${ev.lender || "lender"}.`;
+      }
+      if (form === "loan repaid") {
+        return `Marked a ${formatINRFromRupees(ev.amount_inr)} loan with ${ev.lender || "lender"} as repaid.`;
+      }
+      if (form === "director left") {
+        return `${ev.name || "A director"} resigned from the board.`;
+      }
+      if (form === "director joined") {
+        return `${ev.name || "A director"} joined the board.`;
+      }
+      return ev.note ? String(ev.note) : "Filing recorded.";
+    }
+
+    function buildChartSVG(financials) {
+      if (!financials || financials.length === 0) {
+        return `<div class="empty-state"><h3>No financial accounts to chart</h3><p>When accounts filings are present, revenue and profit will appear here.</p></div>`;
+      }
+
+      const W = 820;
+      const H = 330;
+      const padL = 62;
+      const padR = 24;
+      const padT = 34;
+      const padB = 50;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const values = [0];
+      financials.forEach((f) => {
+        const rev = (f.anomaly && previewAnomalyAsCrores) ? f.anomaly.likelyRevLakhs : f.revenueLakhs;
+        const prof = (f.anomaly && previewAnomalyAsCrores) ? f.anomaly.likelyProfLakhs : f.profitLakhs;
+        values.push(rev, prof);
+      });
+
+      const rawMax = Math.max(...values, 100);
+      const rawMin = Math.min(...values, 0);
+      const yMax = Math.ceil(rawMax / 200) * 200 || 200;
+      const yMin = rawMin < 0 ? Math.floor(rawMin / 100) * 100 : 0;
+      const range = yMax - yMin || 1;
+
+      const yPos = (val) => padT + ((yMax - val) / range) * plotH;
+      const zeroY = yPos(0);
+
+      const step = plotW / financials.length;
+      const barW = Math.min(34, step * 0.34);
+
+      // Grid lines
+      const ticks = 5;
+      let gridSvg = "";
+      for (let i = 0; i <= ticks; i++) {
+        const val = yMin + (range / ticks) * i;
+        const y = yPos(val);
+        const label = Math.abs(val) >= 100 ? `₹${(val / 100).toFixed(1)}Cr` : `₹${Math.round(val)}L`;
+        gridSvg += `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${val === 0 ? '#94a3b8' : '#e2e8f0'}" stroke-width="${val === 0 ? 1.5 : 1}" />
+          <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#64748b">${label}</text>
+        `;
+      }
+
+      let barsSvg = "";
+      financials.forEach((f, idx) => {
+        const cx = padL + idx * step + step / 2;
+        const isAnom = Boolean(f.anomaly);
+        const showLikely = isAnom && previewAnomalyAsCrores;
+
+        const rev = showLikely ? f.anomaly.likelyRevLakhs : f.revenueLakhs;
+        const prof = showLikely ? f.anomaly.likelyProfLakhs : f.profitLakhs;
+
+        const revTop = yPos(Math.max(rev, 0));
+        const revH = Math.max(2, Math.abs(zeroY - revTop));
+        const profTop = yPos(Math.max(prof, 0));
+        const profH = Math.max(2, Math.abs(yPos(prof) - zeroY));
+        const profY = prof >= 0 ? profTop : zeroY;
+
+        const revFill = showLikely ? "rgba(29, 41, 57, 0.18)" : "#1d2939";
+        const revStroke = showLikely ? "#b54708" : "none";
+        const revDash = showLikely ? 'stroke-dasharray="4 3" stroke-width="1.5"' : "";
+        const profFill = prof < 0 ? "#b42318" : (showLikely ? "rgba(15, 107, 88, 0.28)" : "#0f6b58");
+
+        barsSvg += `
+          <g class="chart-group" data-idx="${idx}" style="cursor:pointer;">
+            <rect x="${(cx - step / 2 + 2).toFixed(1)}" y="${padT}" width="${(step - 4).toFixed(1)}" height="${plotH}" fill="transparent" />
+            <rect x="${(cx - barW - 2).toFixed(1)}" y="${revTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${revH.toFixed(1)}" rx="3" fill="${revFill}" stroke="${revStroke}" ${revDash} />
+            <rect x="${(cx + 2).toFixed(1)}" y="${profY.toFixed(1)}" width="${barW.toFixed(1)}" height="${profH.toFixed(1)}" rx="3" fill="${profFill}" />
+            <text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11.5" font-weight="${isAnom ? '700' : '500'}" fill="${isAnom ? '#b91c1c' : '#334155'}">${esc(f.fy)}</text>
+            ${f.isRevised ? `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1d4ed8">Revised</text>` : ""}
+            ${f.isLate ? `<text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#93370d">Late</text>` : ""}
+            ${isAnom ? `
+              <g transform="translate(${cx.toFixed(1)}, ${Math.max(18, revTop - 22).toFixed(1)})">
+                <rect x="-46" y="-13" width="92" height="19" rx="9" fill="${showLikely ? '#fffaeb' : '#fef3f2'}" stroke="${showLikely ? '#b54708' : '#b42318'}" stroke-width="1.2" />
+                <text x="0" y="0" text-anchor="middle" font-size="10.5" font-weight="700" fill="${showLikely ? '#93370d' : '#912018'}">${showLikely ? '≈ If crores*' : '⚠ Unit anomaly'}</text>
+              </g>
+            ` : ""}
+          </g>
+        `;
+      });
+
+      return `
+        <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue versus profit by financial year">
+          ${gridSvg}
+          ${barsSvg}
+        </svg>
+      `;
+    }
+
+    function renderApp(data) {
+      currentCleanData = data;
+      const app = document.getElementById("app");
+      const footer = document.getElementById("footer");
+
+      footer.textContent = data.note
+        ? `${data.note} · Processed locally in your browser with zero external requests.`
+        : "Processed locally in your browser with zero external requests.";
+
+      if (data.empty) {
+        app.innerHTML = `
+          <section class="hero">
+            <h1 class="company-name">${esc(data.company)}</h1>
+            <div class="empty-state" style="margin-top:16px;">
+              <h3>Nothing to show yet</h3>
+              <p>${esc(data.errorMessage)}</p>
+            </div>
+          </section>
+        `;
+        return;
+      }
+
+      const { company, timeline, financials, issues, stats } = data;
+      const latest = stats.latestFinancial;
+      const healthBadge = stats.highIssueCount > 0
+        ? `<span class="badge badge-danger">${stats.issueCount} issues flagged (${stats.highIssueCount} high)</span>`
+        : stats.issueCount > 0
+          ? `<span class="badge badge-warn">${stats.issueCount} items cleaned</span>`
+          : `<span class="badge badge-ok">Clean record</span>`;
+
+      const anomalyFin = financials.find((f) => f.anomaly);
+      const firstYearLabel = stats.firstDate ? stats.firstDate.slice(0, 4) : "—";
+      const latestYearLabel = stats.latestDate ? stats.latestDate.slice(0, 4) : "—";
+
+      const growthText = latest && financials.length > 1
+        ? `From ${formatINRFromLakhs(financials[0].revenueLakhs)} in ${financials[0].fy} to <strong>${formatINRFromLakhs(latest.revenueLakhs)}</strong> in ${latest.fy}`
+        : latest
+          ? `Latest reported revenue: <strong>${formatINRFromLakhs(latest.revenueLakhs)}</strong> (${latest.fy})`
+          : "No financial statements available";
+
+      const filteredIssues = activeIssueFilter === "all"
+        ? issues
+        : issues.filter((i) => i.severity === activeIssueFilter);
+
+      app.innerHTML = `
+        <section class="hero">
+          <div class="hero-top">
+            <div>
+              <h1 class="company-name">${esc(company)}</h1>
+              <p class="company-meta">
+                <span>Filings from ${esc(firstYearLabel)} to ${esc(latestYearLabel)}</span>
+                <span>•</span>
+                <span>${stats.cleanCount} unique filings (${stats.duplicateCount} duplicate removed)</span>
+              </p>
+            </div>
+            ${healthBadge}
+          </div>
+          <p class="hero-story">
+            <strong>60-second summary:</strong> ${growthText}. Across <strong>${stats.fyCount} financial year(s)</strong>, we standardized dates and units, removed ${stats.duplicateCount} duplicate filing(s), and logged <strong>${stats.issueCount} issue(s)</strong> for transparent review before drawing any conclusions.
+          </p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Latest Revenue (${latest ? esc(latest.fy) : "—"})</div>
+              <div class="kpi-value tabular">${latest ? formatINRFromLakhs(latest.revenueLakhs) : "—"}</div>
+              <div class="kpi-sub">${latest ? (stats.revenueGrowthMultiple ? `${stats.revenueGrowthMultiple}× since ${esc(stats.firstFinancial.fy)}` : (latest.unit === "lakhs" ? "Reported in lakhs" : `Converted from ${esc(latest.unit)}`)) : "—"}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Latest Profit (${latest ? esc(latest.fy) : "—"})</div>
+              <div class="kpi-value tabular" style="color:${latest && latest.profitLakhs < 0 ? 'var(--loss)' : 'var(--profit)'};">${latest ? formatINRFromLakhs(latest.profitLakhs) : "—"}</div>
+              <div class="kpi-sub">${latest && latest.netMarginPct !== null ? `${latest.netMarginPct}% net margin` : "—"}</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Financial Years Covered</div>
+              <div class="kpi-value tabular">${stats.fyCount}</div>
+              <div class="kpi-sub">${financials.length} with accounts filed</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Issues Logged</div>
+              <div class="kpi-value tabular" style="color:${stats.highIssueCount > 0 ? 'var(--danger)' : 'var(--text)'};">${stats.issueCount}</div>
+              <div class="kpi-sub">${stats.highIssueCount > 0 ? `${stats.highIssueCount} need human review` : (stats.issueCount > 0 ? "Informational only" : "No issues found")}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Revenue vs Profit</h2>
+              <p class="section-subtitle">All figures converted to a single scale (₹ lakhs / crores). Hover any year for details.</p>
+            </div>
+            ${anomalyFin ? `
+              <div class="chart-controls">
+                <label class="toggle-label">
+                  <input type="checkbox" id="anomalyToggle" ${previewAnomalyAsCrores ? "checked" : ""}>
+                  Preview FY ${esc(anomalyFin.fy)} as crores
+                </label>
+              </div>
+            ` : ""}
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--revenue);"></span>Revenue</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--profit);"></span>Profit</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--loss);"></span>Loss</span>
+            ${anomalyFin ? `<span class="legend-item"><span class="legend-swatch dashed"></span>Suspected unit mismatch</span>` : ""}
+          </div>
+          <div class="chart-wrap">
+            ${buildChartSVG(financials)}
+          </div>
+          ${anomalyFin ? `
+            <div class="chart-callout">
+              <span><strong>Why FY ${esc(anomalyFin.fy)} looks strange:</strong> ${esc(anomalyFin.anomaly.message)} We kept the reported figure as-is unless you toggle the preview above.</span>
+            </div>
+          ` : ""}
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Year-by-Year Story</h2>
+              <p class="section-subtitle">Sorted chronologically by normalized filing date. Superseded filings are dimmed for traceability.</p>
+            </div>
+          </div>
+          <div class="timeline">
+            ${timeline.map((group) => `
+              <div class="year-row">
+                <div class="year-label">
+                  <span class="year-title">FY ${esc(group.fy)}</span>
+                  ${group.financial ? `<span class="year-metrics tabular">Rev ${formatINRFromLakhs(group.financial.revenueLakhs)}<br>Profit ${formatINRFromLakhs(group.financial.profitLakhs)}</span>` : `<span class="year-metrics">No accounts filed</span>`}
+                </div>
+                <div class="year-events">
+                  ${group.events.map((ev) => {
+                    const hasDanger = ev._flags.some((fl) => fl.type === "danger");
+                    const hasWarn = ev._flags.some((fl) => fl.type === "warn");
+                    const cardClass = hasDanger ? "has-anomaly" : (hasWarn ? "has-issue" : "");
+                    return `
+                      <div class="event-card ${cardClass}" style="${ev._superseded ? 'opacity:0.65;background:var(--surface-subtle);' : ''}">
+                        <div class="event-head">
+                          <span class="event-title">
+                            ${esc(ev._form)}
+                            ${ev._flags.map((fl) => `<span class="badge badge-${fl.type}">${fl.type === "danger" ? "⚠ " : (fl.type === "warn" ? "▲ " : "")}${esc(fl.label)}</span>`).join("")}
+                          </span>
+                          <span class="event-date tabular">${esc(formatDateShort(ev._filedIso))}</span>
+                        </div>
+                        <p class="event-desc">${esc(describeEvent(ev))}</p>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Issues Found & How They Were Handled</h2>
+              <p class="section-subtitle">Every anomaly, cleanup, and conversion is logged transparently — nothing is fixed silently.</p>
+            </div>
+            <div class="issue-filters" role="tablist" aria-label="Filter issues by severity">
+              <button class="filter-pill ${activeIssueFilter === "all" ? "active" : ""}" data-filter="all">All (${stats.severityCounts.all})</button>
+              <button class="filter-pill ${activeIssueFilter === "high" ? "active" : ""}" data-filter="high">High (${stats.severityCounts.high})</button>
+              <button class="filter-pill ${activeIssueFilter === "medium" ? "active" : ""}" data-filter="medium">Medium (${stats.severityCounts.medium})</button>
+              <button class="filter-pill ${activeIssueFilter === "low" ? "active" : ""}" data-filter="low">Low (${stats.severityCounts.low})</button>
+            </div>
+          </div>
+          ${filteredIssues.length === 0 ? `
+            <div class="empty-state">
+              <h3>No issues in this view</h3>
+              <p>Everything in this category looks clean.</p>
+            </div>
+          ` : `
+            <div class="issues-list">
+              ${filteredIssues.map((iss) => {
+                const badgeClass = iss.severity === "high" ? "badge-danger" : (iss.severity === "medium" ? "badge-warn" : "badge-info");
+                return `
+                  <article class="issue-card sev-${esc(iss.severity)}">
+                    <div class="issue-head">
+                      <span class="issue-title">${esc(iss.title)}</span>
+                      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                        ${iss.ref ? `<span class="issue-meta">${esc(iss.ref)}</span>` : ""}
+                        <span class="badge badge-neutral">${esc(iss.category)}</span>
+                        <span class="badge ${badgeClass}">${iss.severity === "high" ? "⚠ " : (iss.severity === "medium" ? "▲ " : "")}${esc(iss.severity.toUpperCase())}</span>
+                      </div>
+                    </div>
+                    <p class="issue-body">${esc(iss.detail)}</p>
+                    <div class="issue-action"><strong>How we handled it:</strong> ${esc(iss.action)}</div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </section>
+      `;
+
+      // Bind toggle
+      const toggle = document.getElementById("anomalyToggle");
+      if (toggle) {
+        toggle.addEventListener("change", (e) => {
+          previewAnomalyAsCrores = e.target.checked;
+          renderApp(currentCleanData);
+        });
+      }
+
+      // Bind issue filter pills
+      app.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          activeIssueFilter = pill.dataset.filter;
+          renderApp(currentCleanData);
+        });
+      });
+
+      // Bind chart hover tooltips
+      const tooltip = document.getElementById("tooltip");
+      app.querySelectorAll(".chart-group").forEach((g) => {
+        const idx = Number(g.dataset.idx);
+        const f = financials[idx];
+        const show = (e) => {
+          const useLikely = f.anomaly && previewAnomalyAsCrores;
+          const rev = useLikely ? f.anomaly.likelyRevLakhs : f.revenueLakhs;
+          const prof = useLikely ? f.anomaly.likelyProfLakhs : f.profitLakhs;
+          tooltip.innerHTML = `
+            <div class="tooltip-title">FY ${esc(f.fy)}${useLikely ? " (Preview: Crores)" : ""}</div>
+            <div class="tooltip-row"><span>Revenue</span><strong class="tabular">${formatINRFromLakhs(rev)}</strong></div>
+            <div class="tooltip-row"><span>${prof < 0 ? "Loss" : "Profit"}</span><strong class="tabular">${formatINRFromLakhs(Math.abs(prof))}</strong></div>
+            <div class="tooltip-row"><span>Filed</span><span>${esc(formatDateShort(f.filedIso))}</span></div>
+            ${f.anomaly ? `<div class="tooltip-note">⚠ Reported as ${esc(f.revenueRaw)} ${esc(f.unit)}. Likely entered in crores by mistake.</div>` : ""}
+          `;
+          tooltip.classList.add("visible");
+          positionTooltip(e);
+        };
+        const positionTooltip = (e) => {
+          const x = Math.min(window.innerWidth - 275, e.clientX + 14);
+          const y = Math.max(12, e.clientY - 12);
+          tooltip.style.left = `${x}px`;
+          tooltip.style.top = `${y}px`;
+        };
+        g.addEventListener("mouseenter", show);
+        g.addEventListener("mousemove", positionTooltip);
+        g.addEventListener("click", (e) => {
+          e.stopPropagation();
+          show(e);
+        });
+        g.addEventListener("mouseleave", () => tooltip.classList.remove("visible"));
+      });
+      document.addEventListener("click", () => tooltip.classList.remove("visible"), { once: true });
+    }
+
+    function loadEmbeddedSample() {
+      const rawText = document.getElementById("embedded-data").textContent;
+      try {
+        const raw = JSON.parse(rawText);
+        previewAnomalyAsCrores = false;
+        activeIssueFilter = "all";
+        renderApp(cleanFilingsData(raw));
+        document.getElementById("resetSampleBtn").hidden = true;
+      } catch (err) {
+        renderApp(cleanFilingsData(null));
+      }
+    }
+
+    // Wire optional file loader (works completely offline via FileReader)
+    document.getElementById("loadFileBtn").addEventListener("click", () => {
+      document.getElementById("jsonFileInput").click();
+    });
+
+    document.getElementById("resetSampleBtn").addEventListener("click", loadEmbeddedSample);
+
+    document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          previewAnomalyAsCrores = false;
+          activeIssueFilter = "all";
+          renderApp(cleanFilingsData(parsed));
+          document.getElementById("resetSampleBtn").hidden = false;
+        } catch (err) {
+          renderApp(cleanFilingsData(null));
+          document.getElementById("resetSampleBtn").hidden = false;
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Boot
+    loadEmbeddedSample();
+  </script>
+</body>
+</html>
